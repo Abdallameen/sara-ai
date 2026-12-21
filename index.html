@@ -10,13 +10,10 @@
   <style>
     :root {
       --primary: #6366f1;
-      --primary-dark: #4f46e5;
       --pink: #ec4899;
       --amber: #f59e0b;
       --green: #10b981;
       --red: #ef4444;
-      --sky: #0ea5e9;
-      --bg: #f5f3ff;
       --card: #ffffff;
       --text: #1f2937;
     }
@@ -39,7 +36,7 @@
       gap: 18px;
     }
 
-    /* Header & Dedication Card */
+    /* Dedication Card */
     .dedication-card {
       background: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #ec4899 100%);
       color: #fff;
@@ -50,22 +47,8 @@
       position: relative;
       overflow: hidden;
     }
-    .dedication-card::before {
-      content: "✨";
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      font-size: 26px;
-      opacity: 0.85;
-    }
-    .dedication-card::after {
-      content: "🌸";
-      position: absolute;
-      bottom: 12px;
-      left: 16px;
-      font-size: 26px;
-      opacity: 0.85;
-    }
+    .dedication-card::before { content: "✨"; position: absolute; top: 12px; right: 16px; font-size: 26px; opacity: 0.85; }
+    .dedication-card::after { content: "🌸"; position: absolute; bottom: 12px; left: 16px; font-size: 26px; opacity: 0.85; }
     .badge-top {
       display: inline-block;
       background: rgba(255, 255, 255, 0.22);
@@ -75,12 +58,7 @@
       font-weight: 800;
       margin-bottom: 10px;
     }
-    .dedication-card h1 {
-      font-size: 24px;
-      font-weight: 900;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
+    .dedication-card h1 { font-size: 24px; font-weight: 900; margin-bottom: 10px; line-height: 1.4; }
     .dedication-text {
       background: rgba(255, 255, 255, 0.16);
       border-radius: 18px;
@@ -89,20 +67,15 @@
       line-height: 1.75;
       font-weight: 700;
       margin-bottom: 12px;
-      backdrop-filter: blur(4px);
     }
-    .signature {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #fef08a;
-    }
+    .signature { font-size: 14.5px; font-weight: 800; color: #fef08a; }
 
     /* Navigation Tabs */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       padding: 6px;
       border-radius: 20px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
@@ -111,7 +84,7 @@
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #4b5563;
       padding: 10px 6px;
@@ -130,7 +103,7 @@
       box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
     }
 
-    /* Game Panel */
+    /* Panels */
     .panel {
       display: none;
       background: var(--card);
@@ -141,22 +114,17 @@
       animation: fadeIn 0.25s ease;
     }
     .panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .panel-title {
-      font-size: 19px;
-      font-weight: 900;
-      color: #312e81;
-    }
+    .panel-title { font-size: 18.5px; font-weight: 900; color: #312e81; }
     .score-pill {
       background: #fef3c7;
       color: #92400e;
@@ -165,94 +133,105 @@
       font-size: 14px;
       font-weight: 800;
     }
-
-    .question-card {
-      background: #f8fafc;
-      border: 2.5px dashed #c7d2fe;
-      border-radius: 22px;
-      padding: 22px 16px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .q-emoji {
-      font-size: 64px;
-      display: block;
-      margin-bottom: 8px;
-      animation: bounce 2s infinite ease-in-out;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .q-text {
-      font-size: 20px;
-      font-weight: 800;
-      color: #1e293b;
-      line-height: 1.5;
-    }
-    .q-progress {
-      font-size: 13px;
+    .game-desc {
+      font-size: 14px;
       font-weight: 700;
-      color: #64748b;
-      margin-top: 6px;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .choice-btn {
-      border: none;
-      border-radius: 18px;
-      padding: 15px 10px;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s;
-      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
-    }
-    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.14); }
-    .btn-yes { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn-no { background: linear-gradient(135deg, #f43f5e, #e11d48); }
-    .btn-ai { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-    .btn-not-ai { background: linear-gradient(135deg, #f59e0b, #d97706); }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      font-size: 16px;
-      font-weight: 800;
+      color: #4b5563;
+      margin-bottom: 14px;
       text-align: center;
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.2s;
     }
-    .feedback.show { opacity: 1; }
-    .feedback.good { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
-    .feedback.bad { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
 
-    .restart-btn {
-      margin-top: 14px;
-      width: 100%;
+    /* GAME 1: MEMORY MATCH */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 3px solid #c7d2fe;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
       color: #fff;
-      border: none;
-      padding: 13px;
-      border-radius: 16px;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      user-select: none;
+      box-shadow: 0 4px 0 rgba(79, 70, 229, 0.25);
+    }
+    .mem-card:active { transform: scale(0.95); }
+    .mem-card.flipped, .mem-card.matched {
+      background: #ffffff;
+      color: #1f2937;
+      border-color: #6366f1;
+    }
+    .mem-card.matched {
+      background: #dcfce7;
+      border-color: #22c55e;
+      animation: pop 0.3s ease;
+    }
+    .mem-label { font-size: 10.5px; font-weight: 800; margin-top: 2px; color: #312e81; }
+    @keyframes pop { 50% { transform: scale(1.08); } }
+
+    /* GAME 2: CATCH GOOD AI BUBBLES */
+    .arcade-arena {
+      position: relative;
+      height: 280px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f5f3ff 65%, #dcfce7 100%);
+      border: 3px dashed #93c5fd;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bubble {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+      transition: transform 0.1s;
+      text-align: center;
+      padding: 4px;
+    }
+    .bubble:active { transform: scale(0.88); }
+    .bubble.good { background: #ffffff; border: 3px solid #22c55e; }
+    .bubble.bad { background: #fff1f2; border: 3px solid #f43f5e; }
+    .bubble .b-ico { font-size: 28px; line-height: 1; }
+    .bubble .b-txt { font-size: 11px; font-weight: 800; color: #1f2937; margin-top: 2px; }
+    .arcade-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+      z-index: 5;
+    }
+    .arcade-msg {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      min-height: 28px;
+      color: #312e81;
     }
 
-    /* Game 3: Build a Robot */
+    /* GAME 3: ROBOT BUILDER */
     .robot-stage {
       background: linear-gradient(180deg, #eff6ff, #fdf4ff);
       border: 2.5px dashed #a5b4fc;
@@ -272,56 +251,52 @@
       color: #312e81;
       margin-bottom: 10px;
     }
-    .builder-group {
-      margin-bottom: 12px;
+    #custom-robot { cursor: pointer; transition: transform 0.2s; }
+    #custom-robot.jump { animation: robotJump 0.45s ease; }
+    @keyframes robotJump {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-14px) rotate(-4deg); }
+      70% { transform: translateY(-6px) rotate(4deg); }
     }
-    .builder-label {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #4b5563;
-      margin-bottom: 6px;
-    }
-    .swatches {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .builder-group { margin-bottom: 12px; }
+    .builder-label { font-size: 14.5px; font-weight: 800; color: #4b5563; margin-bottom: 6px; }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
     .swatch {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-      cursor: pointer;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.18); cursor: pointer;
     }
     .pill-opt {
-      background: #f1f5f9;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 6px 12px;
+      background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px;
+      padding: 6px 12px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .pill-opt.selected { background: #e0e7ff; border-color: #6366f1; color: #312e81; }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 16px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16.5px;
       font-weight: 800;
       cursor: pointer;
-    }
-    .pill-opt.selected {
-      background: #e0e7ff;
-      border-color: #6366f1;
-      color: #312e81;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
     }
 
     footer {
       text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #6b7280;
-      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #4b5563;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Dedication to Teacher -->
+    <!-- Dedication -->
     <header class="dedication-card">
       <div class="badge-top">🤖 مشروع الذكاء الاصطناعي ✨</div>
       <h1>إهداء إلى معلمتي الغالية<br />أ. فاطمة الغامدي 💐</h1>
@@ -335,12 +310,12 @@
     <!-- Game Tabs -->
     <nav class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('g1', this)">
-        <span class="ico">🤖</span>
-        <span>ذكاء أم لا؟</span>
+        <span class="ico">🧠</span>
+        <span>لعبة الذاكرة</span>
       </button>
       <button class="tab-btn" onclick="switchTab('g2', this)">
-        <span class="ico">⚖️</span>
-        <span>نافع أم ضار؟</span>
+        <span class="ico">🎈</span>
+        <span>صيد الفوائد</span>
       </button>
       <button class="tab-btn" onclick="switchTab('g3', this)">
         <span class="ico">🎨</span>
@@ -348,58 +323,46 @@
       </button>
     </nav>
 
-    <!-- GAME 1: AI or Not AI -->
+    <!-- GAME 1: MEMORY MATCH -->
     <section id="g1" class="panel active">
       <div class="panel-header">
-        <div class="panel-title">🤖 هل هذا ذكاء اصطناعي؟</div>
-        <div class="score-pill">⭐ <span id="g1-score">0</span> / 6</div>
+        <div class="panel-title">🧠 لعبة الذاكرة الذكية</div>
+        <div class="score-pill">⭐ <span id="mem-matches">0</span> / 4</div>
       </div>
-      <div id="g1-body">
-        <div class="question-card">
-          <span class="q-emoji" id="g1-emoji">🤖</span>
-          <div class="q-text" id="g1-text">الروبوت الذكي</div>
-          <div class="q-progress" id="g1-prog">سؤال 1 من 6</div>
-        </div>
-        <div class="choice-grid">
-          <button class="choice-btn btn-ai" onclick="answerG1(true)">🤖 ذكاء اصطناعي</button>
-          <button class="choice-btn btn-not-ai" onclick="answerG1(false)">📦 شيء عادي</button>
-        </div>
-        <div class="feedback" id="g1-fb"></div>
-      </div>
+      <div class="game-desc">اقلبي البطاقات واجمعي كل صورتين متشابهتين من أدوات الذكاء الاصطناعي!</div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div class="arcade-msg" id="mem-msg"></div>
+      <button class="primary-btn" style="margin-top:10px;" onclick="initMemory()">🔄 إعادة اللعبة</button>
     </section>
 
-    <!-- GAME 2: Benefit or Harm -->
+    <!-- GAME 2: CATCH THE GOOD AI BUBBLES -->
     <section id="g2" class="panel">
       <div class="panel-header">
-        <div class="panel-title">⚖️ هل هذا نافع أم ضار؟</div>
-        <div class="score-pill">⭐ <span id="g2-score">0</span> / 6</div>
+        <div class="panel-title">🎈 لعبة صيد فوائد الذكاء</div>
+        <div class="score-pill">⭐ <span id="arc-score">0</span> | ⏱️ <span id="arc-time">20</span>ث</div>
       </div>
-      <div id="g2-body">
-        <div class="question-card">
-          <span class="q-emoji" id="g2-emoji">📚</span>
-          <div class="q-text" id="g2-text">يساعدنا في التعلم والدراسة</div>
-          <div class="q-progress" id="g2-prog">سؤال 1 من 6</div>
+      <div class="game-desc">اضغطي على الفقاعات <strong>الخضراء (المنافع ✅)</strong> وتجنبي <strong>الحمراء (المضار ⚠️)</strong>!</div>
+      <div class="arcade-arena" id="arena">
+        <div class="arcade-overlay" id="arena-overlay">
+          <div style="font-size:44px;">🎈🤖✨</div>
+          <div style="font-size:17px;font-weight:800;color:#312e81;">مستعدة لصيد فوائد الذكاء الاصطناعي؟</div>
+          <button class="primary-btn" style="max-width:220px;" onclick="startArcade()">▶️ ابدئي اللعب!</button>
         </div>
-        <div class="choice-grid">
-          <button class="choice-btn btn-yes" onclick="answerG2(true)">✅ نافع</button>
-          <button class="choice-btn btn-no" onclick="answerG2(false)">⚠️ ضار</button>
-        </div>
-        <div class="feedback" id="g2-fb"></div>
       </div>
+      <div class="arcade-msg" id="arc-msg"></div>
     </section>
 
-    <!-- GAME 3: Build Your Robot -->
+    <!-- GAME 3: BUILD YOUR ROBOT -->
     <section id="g3" class="panel">
       <div class="panel-header">
         <div class="panel-title">🎨 صمّمي روبوتك الذكي!</div>
-        <div class="score-pill">✨ ركن الفنية</div>
+        <div class="score-pill">✨ اضغطي عليه ليقفز!</div>
       </div>
 
       <div class="robot-stage">
-        <div class="robot-speech" id="robot-speech">مرحباً يا صديقتي! أنا روبوت سارة الذكي 🤖</div>
+        <div class="robot-speech" id="robot-speech">مرحباً! اضغطي عليّ لأقفز فرحاً 🤖✨</div>
         <div>
-          <svg id="custom-robot" width="165" height="165" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-            <!-- Hat / Accessory -->
+          <svg id="custom-robot" onclick="jumpRobot()" width="165" height="165" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
             <g id="acc-crown" style="display:none;">
               <polygon points="62,38 72,14 90,28 108,14 118,38" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
             </g>
@@ -412,12 +375,8 @@
               <line x1="90" y1="16" x2="90" y2="38" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
               <circle cx="90" cy="14" r="8" fill="#f59e0b" stroke="#4f46e5" stroke-width="3"/>
             </g>
-
-            <!-- Head -->
             <rect id="r-head" x="44" y="38" width="92" height="64" rx="20" fill="#60a5fa" stroke="#1e3a8a" stroke-width="4"/>
             <rect x="56" y="50" width="68" height="38" rx="11" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
-
-            <!-- Eyes -->
             <g id="eyes-happy">
               <circle cx="75" cy="67" r="6.5" fill="#1e3a8a"/>
               <circle cx="105" cy="67" r="6.5" fill="#1e3a8a"/>
@@ -432,19 +391,11 @@
               <text x="66" y="74" font-size="18">❤️</text>
               <text x="96" y="74" font-size="18">❤️</text>
             </g>
-
-            <!-- Smile -->
             <path d="M 78 78 Q 90 88 102 78" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
-
-            <!-- Ears -->
             <rect x="30" y="58" width="14" height="24" rx="6" fill="#a855f7" stroke="#1e3a8a" stroke-width="3"/>
             <rect x="136" y="58" width="14" height="24" rx="6" fill="#a855f7" stroke="#1e3a8a" stroke-width="3"/>
-
-            <!-- Body -->
             <rect id="r-body" x="56" y="106" width="68" height="50" rx="16" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>
             <path d="M 90 120 C 83 113, 73 121, 90 137 C 107 121, 97 113, 90 120 Z" fill="#f43f5e"/>
-
-            <!-- Arms -->
             <rect id="r-arm-l" x="36" y="112" width="18" height="32" rx="9" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
             <rect id="r-arm-r" x="126" y="112" width="18" height="32" rx="9" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
           </svg>
@@ -461,7 +412,6 @@
           <button class="swatch" style="background:#fbbf24" onclick="setRobotColor('#fbbf24','#fde68a')"></button>
         </div>
       </div>
-
       <div class="builder-group">
         <div class="builder-label">2. اختاري شكل العيون:</div>
         <div class="swatches">
@@ -470,7 +420,6 @@
           <button class="pill-opt" onclick="setEyes('heart', this)">❤️ قلوب</button>
         </div>
       </div>
-
       <div class="builder-group">
         <div class="builder-label">3. اختاري زينة الرأس:</div>
         <div class="swatches">
@@ -481,11 +430,10 @@
       </div>
     </section>
 
-    <footer>صُنع بحب لمادة اللغة العربية والتربية الفنية 🌸 سارة عبدالله عبدالرحيم (أولى / ١)</footer>
+    <footer>إهداء للأستاذة فاطمة الغامدي 💐 من الطالبة سارة عبدالله عبدالرحيم (أولى / ١)</footer>
   </div>
 
   <script>
-    // Gentle Web Audio feedback
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, dur, type = 'sine') {
       try {
@@ -494,7 +442,7 @@
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -502,8 +450,8 @@
         osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-    function soundGood() { playTone(523, 0.14); setTimeout(() => playTone(659, 0.18), 110); }
-    function soundBad() { playTone(240, 0.2, 'triangle'); }
+    function soundGood() { playTone(523, 0.12); setTimeout(() => playTone(659, 0.16), 95); }
+    function soundBad() { playTone(220, 0.18, 'triangle'); }
 
     function switchTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -512,156 +460,152 @@
       btn.classList.add('active');
     }
 
-    // GAME 1 DATA
-    const g1Data = [
-      { emoji: '🤖', text: 'الروبوت الذكي الذي يتحدث معنا', isAI: true, msg: 'أحسنتِ! الروبوت يعمل بالذكاء الاصطناعي 🌟' },
-      { emoji: '🪑', text: 'الكرسي الخشبي', isAI: false, msg: 'رائعة! الكرسي شيء عادي لا يفكر 👏' },
-      { emoji: '📱', text: 'المساعد الصوتي في الجوال', isAI: true, msg: 'ممتازة! المساعد الصوتي ذكاء اصطناعي 🎤' },
-      { emoji: '🚗', text: 'السيارة ذاتية القيادة', isAI: true, msg: 'ذكية جداً! السيارة الذكية تستخدم الذكاء الاصطناعي 🚗' },
-      { emoji: '⚽', text: 'كرة القدم', isAI: false, msg: 'صح! الكرة لعبة عادية وممتعة ⚽' },
-      { emoji: '🎮', text: 'التطبيقات والألعاب التعليمية الذكية', isAI: true, msg: 'بطلة! التطبيقات التعليمية تستخدم الذكاء الاصطناعي ✨' }
+    // ===== GAME 1: MEMORY MATCH =====
+    const memPairs = [
+      { id: 'robot', ico: '🤖', label: 'روبوت' },
+      { id: 'car', ico: '🚗', label: 'سيارة ذكية' },
+      { id: 'phone', ico: '📱', label: 'مساعد صوتي' },
+      { id: 'bulb', ico: '💡', label: 'فكرة ذكية' }
     ];
-    let g1Idx = 0, g1Score = 0, g1Lock = false;
+    let flipped = [], matchedCount = 0, memLock = false;
 
-    function renderG1() {
-      const item = g1Data[g1Idx];
-      document.getElementById('g1-emoji').textContent = item.emoji;
-      document.getElementById('g1-text').textContent = item.text;
-      document.getElementById('g1-prog').textContent = `سؤال ${g1Idx + 1} من ${g1Data.length}`;
-      const fb = document.getElementById('g1-fb');
-      fb.className = 'feedback';
-      fb.textContent = '';
+    function initMemory() {
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+      flipped = []; matchedCount = 0; memLock = false;
+      document.getElementById('mem-matches').textContent = '0';
+      document.getElementById('mem-msg').textContent = '';
+
+      const deck = [...memPairs, ...memPairs].sort(() => Math.random() - 0.5);
+      deck.forEach((item) => {
+        const card = document.createElement('button');
+        card.className = 'mem-card';
+        card.dataset.id = item.id;
+        card.innerHTML = '❓';
+        card.onclick = () => flipCard(card, item);
+        grid.appendChild(card);
+      });
     }
-    function answerG1(choice) {
-      if (g1Lock) return;
-      g1Lock = true;
-      const item = g1Data[g1Idx];
-      const fb = document.getElementById('g1-fb');
-      if (choice === item.isAI) {
-        g1Score++;
-        document.getElementById('g1-score').textContent = g1Score;
-        fb.className = 'feedback show good';
-        fb.textContent = item.msg;
-        soundGood();
-      } else {
-        fb.className = 'feedback show bad';
-        fb.textContent = 'حاولي مرة أخرى يا بطلة! ' + (item.isAI ? 'هذا يعمل بالذكاء الاصطناعي 🤖' : 'هذا شيء عادي 📦');
-        soundBad();
-      }
-      setTimeout(() => {
-        g1Idx++;
-        g1Lock = false;
-        if (g1Idx < g1Data.length) {
-          renderG1();
+
+    function flipCard(card, item) {
+      if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      playTone(420, 0.08);
+      card.classList.add('flipped');
+      card.innerHTML = `<span>${item.ico}</span><span class="mem-label">${item.label}</span>`;
+      flipped.push({ card, item });
+
+      if (flipped.length === 2) {
+        memLock = true;
+        const [a, b] = flipped;
+        if (a.item.id === b.item.id) {
+          a.card.classList.add('matched');
+          b.card.classList.add('matched');
+          matchedCount++;
+          document.getElementById('mem-matches').textContent = matchedCount;
+          soundGood();
+          document.getElementById('mem-msg').textContent = matchedCount === 4
+            ? '🏆 أحسنتِ يا بطلة! جمعتِ كل الصور المتشابهة! 🎉'
+            : '🌟 ممتازة! وجدتِ صورتين متشابهتين!';
+          flipped = [];
+          memLock = false;
         } else {
-          document.getElementById('g1-body').innerHTML = `
-            <div class="question-card">
-              <span class="q-emoji">🏆</span>
-              <div class="q-text">أحسنتِ يا بطلة!<br/>حصلتِ على ${g1Score} من ${g1Data.length} نجوم ⭐</div>
-            </div>
-            <button class="restart-btn" onclick="resetG1()">🔄 العب مرة أخرى</button>
-          `;
+          setTimeout(() => {
+            a.card.classList.remove('flipped'); a.card.innerHTML = '❓';
+            b.card.classList.remove('flipped'); b.card.innerHTML = '❓';
+            flipped = [];
+            memLock = false;
+          }, 750);
         }
-      }, 1300);
-    }
-    function resetG1() {
-      g1Idx = 0; g1Score = 0;
-      document.getElementById('g1-score').textContent = '0';
-      document.getElementById('g1-body').innerHTML = `
-        <div class="question-card">
-          <span class="q-emoji" id="g1-emoji"></span>
-          <div class="q-text" id="g1-text"></div>
-          <div class="q-progress" id="g1-prog"></div>
-        </div>
-        <div class="choice-grid">
-          <button class="choice-btn btn-ai" onclick="answerG1(true)">🤖 ذكاء اصطناعي</button>
-          <button class="choice-btn btn-not-ai" onclick="answerG1(false)">📦 شيء عادي</button>
-        </div>
-        <div class="feedback" id="g1-fb"></div>
-      `;
-      renderG1();
+      }
     }
 
-    // GAME 2 DATA
-    const g2Data = [
-      { emoji: '📚', text: 'يساعدنا في التعلم والدراسة', good: true, msg: 'أحسنتِ! هذه من منافع الذكاء الاصطناعي ✅' },
-      { emoji: '👀', text: 'الجلوس طويلاً أمام الشاشات', good: false, msg: 'رائعة! الجلوس الطويل يضر أعيننا وصحتنا ⚠️' },
-      { emoji: '🩺', text: 'يساعد الأطباء في علاج المرضى', good: true, msg: 'ممتازة! مساعدة الأطباء فائدة عظيمة 🌟' },
-      { emoji: '😴', text: 'الكسل وعدم التفكير بأنفسنا', good: false, msg: 'صح! يجب أن نفكر بعقولنا ولا نعتمد عليه دائماً 💡' },
-      { emoji: '⏱️', text: 'يوفر الوقت والجهد', good: true, msg: 'بطلة! توفير الوقت من أجمل منافعه ✅' },
-      { emoji: '❓', text: 'أحياناً يعطي معلومات غير صحيحة', good: false, msg: 'ذكية! يجب أن نتأكد من المعلومات مع معلمتنا أو والدينا ⚠️' }
+    // ===== GAME 2: CATCH GOOD AI BUBBLES =====
+    const bubbleItems = [
+      { ico: '📚', txt: 'تعلّم', good: true },
+      { ico: '🩺', txt: 'طبيب', good: true },
+      { ico: '⏱️', txt: 'توفير وقت', good: true },
+      { ico: '🤖', txt: 'مساعدة', good: true },
+      { ico: '👀', txt: 'شاشة طويلة', good: false },
+      { ico: '😴', txt: 'كسل', good: false }
     ];
-    let g2Idx = 0, g2Score = 0, g2Lock = false;
+    let arcScore = 0, arcTime = 20, arcTimer = null, spawnTimer = null;
 
-    function renderG2() {
-      const item = g2Data[g2Idx];
-      document.getElementById('g2-emoji').textContent = item.emoji;
-      document.getElementById('g2-text').textContent = item.text;
-      document.getElementById('g2-prog').textContent = `سؤال ${g2Idx + 1} من ${g2Data.length}`;
-      const fb = document.getElementById('g2-fb');
-      fb.className = 'feedback';
-      fb.textContent = '';
+    function startArcade() {
+      arcScore = 0; arcTime = 20;
+      document.getElementById('arc-score').textContent = '0';
+      document.getElementById('arc-time').textContent = '20';
+      document.getElementById('arc-msg').textContent = 'اضغطي على الفقاعات الخضراء بسرعة! 🌟';
+      const arena = document.getElementById('arena');
+      arena.querySelectorAll('.bubble').forEach(b => b.remove());
+      document.getElementById('arena-overlay').style.display = 'none';
+
+      clearInterval(arcTimer);
+      clearInterval(spawnTimer);
+
+      spawnBubble();
+      spawnTimer = setInterval(spawnBubble, 850);
+      arcTimer = setInterval(() => {
+        arcTime--;
+        document.getElementById('arc-time').textContent = arcTime;
+        if (arcTime <= 0) endArcade();
+      }, 1000);
     }
-    function answerG2(choice) {
-      if (g2Lock) return;
-      g2Lock = true;
-      const item = g2Data[g2Idx];
-      const fb = document.getElementById('g2-fb');
-      if (choice === item.good) {
-        g2Score++;
-        document.getElementById('g2-score').textContent = g2Score;
-        fb.className = 'feedback show good';
-        fb.textContent = item.msg;
-        soundGood();
-      } else {
-        fb.className = 'feedback show bad';
-        fb.textContent = 'فكّري جيداً! ' + (item.good ? 'هذا شيء نافع ومفيد ✅' : 'هذا من المضار التي نحذر منها ⚠️');
-        soundBad();
-      }
-      setTimeout(() => {
-        g2Idx++;
-        g2Lock = false;
-        if (g2Idx < g2Data.length) {
-          renderG2();
+
+    function spawnBubble() {
+      const arena = document.getElementById('arena');
+      const item = bubbleItems[Math.floor(Math.random() * bubbleItems.length)];
+      const b = document.createElement('div');
+      b.className = 'bubble ' + (item.good ? 'good' : 'bad');
+      b.innerHTML = `<span class="b-ico">${item.ico}</span><span class="b-txt">${item.txt}</span>`;
+      const maxX = Math.max(10, arena.clientWidth - 88);
+      const maxY = Math.max(10, arena.clientHeight - 88);
+      b.style.left = Math.floor(Math.random() * maxX) + 'px';
+      b.style.top = Math.floor(Math.random() * maxY) + 'px';
+
+      b.onclick = () => {
+        if (item.good) {
+          arcScore++;
+          document.getElementById('arc-score').textContent = arcScore;
+          document.getElementById('arc-msg').textContent = `🌟 رائع! (${item.txt}) من فوائد الذكاء الاصطناعي!`;
+          soundGood();
         } else {
-          document.getElementById('g2-body').innerHTML = `
-            <div class="question-card">
-              <span class="q-emoji">🎉</span>
-              <div class="q-text">رائعة يا ذكية!<br/>حصلتِ على ${g2Score} من ${g2Data.length} نجوم ⭐</div>
-            </div>
-            <button class="restart-btn" onclick="resetG2()">🔄 العب مرة أخرى</button>
-          `;
+          document.getElementById('arc-msg').textContent = `⚠️ انتبهي! (${item.txt}) من المضار!`;
+          soundBad();
         }
-      }, 1300);
-    }
-    function resetG2() {
-      g2Idx = 0; g2Score = 0;
-      document.getElementById('g2-score').textContent = '0';
-      document.getElementById('g2-body').innerHTML = `
-        <div class="question-card">
-          <span class="q-emoji" id="g2-emoji"></span>
-          <div class="q-text" id="g2-text"></div>
-          <div class="q-progress" id="g2-prog"></div>
-        </div>
-        <div class="choice-grid">
-          <button class="choice-btn btn-yes" onclick="answerG2(true)">✅ نافع</button>
-          <button class="choice-btn btn-no" onclick="answerG2(false)">⚠️ ضار</button>
-        </div>
-        <div class="feedback" id="g2-fb"></div>
-      `;
-      renderG2();
+        b.remove();
+      };
+      arena.appendChild(b);
+      setTimeout(() => { if (b.parentElement) b.remove(); }, 2100);
     }
 
-    // GAME 3: ROBOT BUILDER
+    function endArcade() {
+      clearInterval(arcTimer);
+      clearInterval(spawnTimer);
+      const arena = document.getElementById('arena');
+      arena.querySelectorAll('.bubble').forEach(b => b.remove());
+      const ov = document.getElementById('arena-overlay');
+      ov.innerHTML = `
+        <div style="font-size:48px;">🏆</div>
+        <div style="font-size:19px;font-weight:900;color:#312e81;">أحسنتِ يا بطلة!<br/>جمعتِ ${arcScore} نجمة ⭐</div>
+        <button class="primary-btn" style="max-width:220px;" onclick="startArcade()">🔄 العب مرة أخرى</button>
+      `;
+      ov.style.display = 'flex';
+      soundGood();
+    }
+
+    // ===== GAME 3: ROBOT BUILDER =====
     const robotQuotes = [
       'أحب هذا اللون الجميل! 🎨',
       'شكراً لكِ يا أ. فاطمة الغامدي! 💐',
       'نستخدم الذكاء الاصطناعي بذكاء واعتدال! 💡',
       'أنا روبوت سارة السعيد! 🤖✨'
     ];
-    function randomQuote() {
-      const q = robotQuotes[Math.floor(Math.random() * robotQuotes.length)];
-      document.getElementById('robot-speech').textContent = q;
+    function jumpRobot() {
+      const r = document.getElementById('custom-robot');
+      r.classList.remove('jump');
+      void r.offsetWidth;
+      r.classList.add('jump');
+      document.getElementById('robot-speech').textContent = robotQuotes[Math.floor(Math.random() * robotQuotes.length)];
       soundGood();
     }
     function setRobotColor(main, light) {
@@ -669,7 +613,7 @@
       document.getElementById('r-arm-l').setAttribute('fill', main);
       document.getElementById('r-arm-r').setAttribute('fill', main);
       document.getElementById('r-body').setAttribute('fill', light);
-      randomQuote();
+      jumpRobot();
     }
     function setEyes(type, btn) {
       ['happy', 'star', 'heart'].forEach(t => {
@@ -677,7 +621,7 @@
       });
       btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      randomQuote();
+      jumpRobot();
     }
     function setAcc(type, btn) {
       ['antenna', 'crown', 'bow'].forEach(t => {
@@ -685,11 +629,10 @@
       });
       btn.parentElement.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      randomQuote();
+      jumpRobot();
     }
 
-    renderG1();
-    renderG2();
+    initMemory();
   </script>
 </body>
 </html>
